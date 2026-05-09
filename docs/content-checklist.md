@@ -34,6 +34,7 @@ Suggested service buckets:
 - Corporate Events
 - Private Events
 - Nightlife / Entertainment Experiences
+- Dayclub / Pool Party Experiences
 - Brand Activations, if applicable
 
 ## Legal / Footer

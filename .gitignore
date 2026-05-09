@@ -2,6 +2,19 @@
 node_modules/
 .env
 .env.*
+!.env.example
 *.log
+dist/
+
+# WordPress local/runtime files
 wordpress/wp-config.php
-uploads/
+wordpress/wp-content/uploads/
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/backup*/
+wordpress/wp-content/backups/
+wordpress/wp-content/debug.log
+
+# Keep custom theme source tracked
+!wordpress/wp-content/themes/
+!wordpress/wp-content/themes/walfordgroup/

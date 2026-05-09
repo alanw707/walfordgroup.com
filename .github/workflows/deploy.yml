@@ -1,0 +1,62 @@
+name: Deploy WordPress Theme
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate theme and deploy script
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: bash -n scripts/*.sh
+
+      - name: Validate PHP files
+        run: find wordpress/wp-content/themes/walfordgroup -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  deploy:
+    name: Deploy to Hostinger
+    runs-on: ubuntu-latest
+    needs: validate
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    environment: production
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install SSH key
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.HOSTINGER_SSH_PRIVATE_KEY }}
+
+      - name: Trust Hostinger SSH host
+        env:
+          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "${HOSTINGER_SSH_PORT:-22}" "$HOSTINGER_SSH_HOST" >> ~/.ssh/known_hosts
+
+      - name: Deploy theme and WordPress configuration
+        env:
+          HOSTINGER_BACKUP_CONFIRMED: yes
+          SSH_PORT: ${{ secrets.HOSTINGER_SSH_PORT }}
+          RECAPTCHA_SITE_KEY: ${{ secrets.RECAPTCHA_SITE_KEY }}
+          RECAPTCHA_SECRET_KEY: ${{ secrets.RECAPTCHA_SECRET_KEY }}
+          HOSTINGER_SSH_USER: ${{ secrets.HOSTINGER_SSH_USER }}
+          HOSTINGER_SSH_HOST: ${{ secrets.HOSTINGER_SSH_HOST }}
+          HOSTINGER_REMOTE_ROOT: ${{ secrets.HOSTINGER_REMOTE_ROOT }}
+        run: |
+          remote_root="${HOSTINGER_REMOTE_ROOT:-domains/walfordgroup.com/public_html}"
+          ./scripts/deploy-hostinger.sh "${HOSTINGER_SSH_USER}@${HOSTINGER_SSH_HOST}" "$remote_root"

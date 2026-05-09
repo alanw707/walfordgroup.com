@@ -66,11 +66,13 @@ Short credibility line:
 - VIP hosting
 - Corporate event planning
 - Private celebrations
+- Dayclub / pool party experiences
 - Entertainment experiences
 
 ### Services
 Cards/sections for:
 - VIP Nightlife Hosting
+- Dayclub & Pool Parties
 - Corporate Events
 - Private Parties
 - Entertainment & Venue Experiences

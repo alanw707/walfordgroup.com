@@ -19,7 +19,7 @@
 			<!-- wp:paragraph {"className":"wg-kicker"} --><p class="wg-kicker">Gallery &amp; proof</p><!-- /wp:paragraph -->
 			<!-- wp:heading --><h2 class="wp-block-heading">Built for rooms that need to feel alive.</h2><!-- /wp:heading -->
 			<!-- wp:paragraph {"className":"wg-lede"} --><p class="wg-lede">Approved photos and short-form video can replace these cinematic placeholders once client media is ready.</p><!-- /wp:paragraph -->
-			<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"wg-button-outline"} --><div class="wp-block-button wg-button-outline"><a class="wp-block-button__link wp-element-button" href="/services/">View Services</a></div><!-- /wp:button --><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( walfordgroup_get_instagram_url() ); ?>">Instagram</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
+			<!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"wg-button-outline"} --><div class="wp-block-button wg-button-outline"><a class="wp-block-button__link wp-element-button" href="/services/">View Services</a></div><!-- /wp:button --><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( walfordgroup_get_instagram_url() ); ?>">Instagram</a></div><!-- /wp:button --><!-- wp:button --><div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( walfordgroup_get_facebook_url() ); ?>">Facebook</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
 		</div>
 		<!-- /wp:column -->
 	</div>

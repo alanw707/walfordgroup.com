@@ -73,10 +73,17 @@ function walfordgroup_render_inquiry_form(): string {
 add_shortcode( 'walfordgroup_inquiry_form', 'walfordgroup_render_inquiry_form' );
 
 /**
- * Return the primary social profile URL.
+ * Return the Instagram social profile URL.
  */
 function walfordgroup_get_instagram_url(): string {
 	return (string) apply_filters( 'walfordgroup_instagram_url', 'https://www.instagram.com/walfordgroup/' );
+}
+
+/**
+ * Return the Facebook social profile URL.
+ */
+function walfordgroup_get_facebook_url(): string {
+	return (string) apply_filters( 'walfordgroup_facebook_url', 'https://www.facebook.com/WalfordGroup/' );
 }
 
 /**
